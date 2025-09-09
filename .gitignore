@@ -1,0 +1,5 @@
+.venv/
+statedata/
+flask_app/final data template.csv
+flask_app/townzsq_db.sql
+flask_app/auth_user.sql
