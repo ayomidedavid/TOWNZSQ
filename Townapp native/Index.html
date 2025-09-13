@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Townzsq</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f0f7f4, #e3ece7);
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(255, 255, 255, 0.9);
+            border-bottom: 1px solid rgba(46, 125, 50, 0.2);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .header .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2e7d32;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .header nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: #2e7d32;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .header nav a:hover {
+            color: #1b5e20;
+        }
+        .main-content {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .main-content h1 {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .search-bar {
+            margin: 30px 0;
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+        }
+        .search-bar input {
+            padding: 12px;
+            width: 350px;
+            border: 2px solid #ddd;
+            border-radius: 25px 0 0 25px;
+            outline: none;
+            font-size: 1em;
+        }
+        .search-bar button {
+            padding: 12px 25px;
+            background: linear-gradient(45deg, #2e7d32, #1b5e20);
+            color: white;
+            border: none;
+            border-radius: 0 25px 25px 0;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+        .search-bar button:hover {
+            background: linear-gradient(45deg, #1b5e20, #0a3d0c);
+        }
+        .search-bar p a {
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 50px 0;
+            flex-wrap: wrap;
+        }
+        .card {
+            background: #fff;
+            padding: 25px;
+            width: 220px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card img {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 15px;
+        }
+        .card p {
+            color: #34495e;
+            font-size: 0.95em;
+            text-align: center;
+        }
+        .how-it-works {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 50px 0;
+            flex-wrap: wrap;
+        }
+        .step {
+            background: #fff;
+            padding: 25px;
+            width: 220px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .step:hover {
+            transform: translateY(-5px);
+        }
+        .step img {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 15px;
+        }
+        .step h3 {
+            color: #2e7d32;
+            font-size: 1.5em;
+            margin: 10px 0;
+        }
+        .why-section {
+            background: #fff;
+            padding: 30px;
+            margin: 50px auto;
+            text-align: left;
+            max-width: 650px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+        .why-section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        .why-section img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        .footer {
+            display: flex;
+            justify-content: space-around;
+            padding: 40px;
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+            color: #fff;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        .footer h3 {
+            margin-bottom: 15px;
+        }
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+            display: block;
+            margin: 8px 0;
+            transition: color 0.3s ease;
+        }
+        .footer a:hover {
+            color: #d5f5e3;
+        }
+        .copyright {
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            padding: 20px 0;
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">Townzsq</div>
+        <nav>
+            <a href="#">About</a>
+            <a href="#">Resources</a>
+            <a href="#">Contact</a>
+            <a href="#">Login</a>
+        </nav>
+    </div>
+    <div class="main-content">
+        <h1>Find Your Government Representatives</h1>
+        <p>Search for current elected officials and government representatives based on your location.</p>
+        <div class="search-bar">
+            <input type="text" placeholder="Enter your address, city or zip code">
+            <button>Search</button>
+            <p>Or use your current <a href="#">Get Location</a></p>
+        </div>
+        <div class="cards">
+            <div class="card">
+                <img src="https://via.placeholder.com/50" alt="Federal Officials">
+                <p>Find your federal representatives, state officials, and other government.</p>
+            </div>
+            <div class="card">
+                <img src="https://via.placeholder.com/50" alt="State Officials">
+                <p>Discover who operates at the state level, including governors and legislators.</p>
+            </div>
+            <div class="card">
+                <img src="https://via.placeholder.com/50" alt="Local Officials">
+                <p>Learn about government representatives, including mayors and council members.</p>
+            </div>
+        </div>
+        <h2>How It Works</h2>
+        <div class="how-it-works">
+            <div class="step">
+                <img src="https://via.placeholder.com/50" alt="Step 1">
+                <h3>1</h3>
+                <p>Enter Location</p>
+                <p>Type your address or location to access a list of all your representatives.</p>
+            </div>
+            <div class="step">
+                <img src="https://via.placeholder.com/50" alt="Step 2">
+                <h3>2</h3>
+                <p>View Results</p>
+                <p>See a list of all your representatives.</p>
+            </div>
+            <div class="step">
+                <img src="https://via.placeholder.com/50" alt="Step 3">
+                <h3>3</h3>
+                <p>Get Details</p>
+                <p>Access contact information, roles, and more.</p>
+            </div>
+            <div class="step">
+                <img src="https://via.placeholder.com/50" alt="Step 4">
+                <h3>4</h3>
+                <p>Stay Informed</p>
+                <p>Follow updates and civic engagement opportunities.</p>
+            </div>
+        </div>
+        <div class="why-section">
+            <h2>Why Know Your Representatives?</h2>
+            <p>Staying informed about who represents you in government is essential for civic engagement. Your elected officials make decisions that directly impact your community and daily life.</p>
+            <img src="https://via.placeholder.com/650x325" alt="Representatives">
+            <p>Voice your concerns on issues that matter to you. Stay updated on policy changes affecting your community. Hold officials accountable for their actions and decisions. Participate more effectively in the democratic process.</p>
+        </div>
+    </div>
+    <div class="footer">
+        <div>
+            <h3>Townzsq</h3>
+            <a href="#">Mission</a>
+            <a href="#">Transparency</a>
+            <a href="#">Data Sources</a>
+        </div>
+        <div>
+            <h3>Resources</h3>
+            <a href="#">Voting Information</a>
+            <a href="#">Government Structure</a>
+            <a href="#">Civic Education</a>
+        </div>
+        <div>
+            <h3>About</h3>
+            <a href="#">Our Team</a>
+            <a href="#">Careers</a>
+        </div>
+        <div>
+            <h3>Connect</h3>
+            <a href="#">Feedback</a>
+            <a href="#">Privacy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Accessibility</a>
+        </div>
+    </div>
+    <div class="copyright">© 2025 Townzsq. All rights reserved.</div>
+</body>
+</html>
