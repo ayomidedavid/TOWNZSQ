@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Townzsq - Login</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f0f7f4, #e3ece7);
+            color: #2c3e50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .container {
+            display: flex;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            width: 950px;
+            height: 550px;
+            transition: transform 0.3s ease;
+        }
+        .container:hover {
+            transform: scale(1.02);
+        }
+        .image-section {
+            flex: 1;
+            background: url('local-image.jpg') no-repeat center;
+            background-size: cover;
+        }
+        .form-section {
+            flex: 1;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(135deg, #ffffff, #f9fbfa);
+        }
+        .form-section h2 {
+            color: #2e7d32;
+            font-size: 2em;
+            font-weight: 600;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-size: 0.9em;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus {
+            border-color: #2e7d32;
+        }
+        .form-group button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, #2e7d32, #1b5e20);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+        .form-group button:hover {
+            background: linear-gradient(45deg, #1b5e20, #0a3d0c);
+            transform: translateY(-2px);
+        }
+        .why-join {
+            margin-top: 25px;
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            color: #2e7d32;
+            font-size: 0.95em;
+        }
+        .why-join h3 {
+            margin-top: 0;
+            font-weight: 600;
+        }
+        .why-join ul {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0 0;
+        }
+        .why-join ul li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 15px;
+        }
+        .why-join ul li:before {
+            content: "•";
+            color: #2e7d32;
+            position: absolute;
+            left: 0;
+        }
+        p a {
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        p a:hover {
+            color: #1b5e20;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="image-section"></div>
+        <div class="form-section">
+            <h2>Join Townzsq</h2>
+            <form>
+                <div class="form-group">
+                    <label for="username">Username or Email</label>
+                    <input type="text" id="username" name="username" placeholder="Enter username or email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm your password" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit">Sign Up</button>
+                </div>
+            </form>
+            <div class="why-join">
+                <h3>Why Join Townzsq?</h3>
+                <ul>
+                    <li>Stay updated with local governance.</li>
+                    <li>Engage with your community.</li>
+                    <li>Access exclusive resources.</li>
+                </ul>
+            </div>
+            <p>Already have an account? <a href="index.html">Login</a></p>
+        </div>
+    </div>
+</body>
+</html>
