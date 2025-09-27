@@ -1,10 +1,68 @@
+from werkzeug.security import generate_password_hash, check_password_hash
+from flask import flash, redirect, render_template, request, session, url_for
+from flask_app.models import db, User  # Ensure User model exists in models.py
 from flask import Blueprint, redirect, url_for, session, request, render_template
 from flask_dance.contrib.google import make_google_blueprint, google
-from flask_dance_apple import make_apple_blueprint, apple
 
 
 # Blueprint for authentication routes
 auth_bp = Blueprint('auth', __name__)
+
+# Email/password signup route
+@auth_bp.route('/signup', methods=['GET', 'POST'])
+def signup():
+    if request.method == 'POST':
+        email = request.form.get('email')
+        password = request.form.get('password')
+        age = request.form.get('age')
+        state = request.form.get('state')
+        pvc_number = request.form.get('pvc_number')
+        username = request.form.get('username')
+        # Basic validation
+        if not email or not password or not age or not username:
+            flash('Email, password, age, and username are required.', 'danger')
+            return render_template('signup.html')
+        if int(age) < 18:
+            flash('You must be at least 18 years old to sign up.', 'danger')
+            return render_template('signup.html')
+        # Check if user exists
+        if User.query.filter_by(email=email).first():
+            flash('Email already registered.', 'danger')
+            return render_template('signup.html')
+        if User.query.filter_by(username=username).first():
+            flash('Username already taken.', 'danger')
+            return render_template('signup.html')
+        # Create user
+        user = User(
+            email=email,
+            password_hash=generate_password_hash(password),
+            age=age,
+            state=state,
+            pvc_number=pvc_number,
+            is_verified=bool(pvc_number),
+            username=username
+        )
+        db.session.add(user)
+        db.session.commit()
+        flash('Signup successful! Please log in.', 'success')
+        return redirect(url_for('auth.login'))
+    return render_template('signup.html')
+
+# Email/password login route
+@auth_bp.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        identifier = request.form.get('identifier')
+        password = request.form.get('password')
+        user = User.query.filter((User.email == identifier) | (User.username == identifier)).first()
+        if user and check_password_hash(user.password_hash, password):
+            session['user_id'] = user.id
+            flash('Login successful!')
+            return redirect(url_for('state_dashboard'))
+        else:
+            flash('Invalid email/username or password.')
+    return render_template('login.html')
+
 
 
 # Google OAuth blueprint (replace with your credentials)
@@ -15,17 +73,7 @@ google_bp = make_google_blueprint(
     redirect_url="/login/google/authorized"
 )
 
-# Apple OAuth blueprint (replace with your credentials)
-apple_bp = make_apple_blueprint(
-    client_id="APPLE_CLIENT_ID",
-    team_id="APPLE_TEAM_ID",
-    key_id="APPLE_KEY_ID",
-    private_key="APPLE_PRIVATE_KEY",
-    scope=["name", "email"],
-    redirect_url="/login/apple/authorized"
-)
-
-# Placeholder for Google and Apple login/signup
+# Placeholder for Google login/signup
 
 @auth_bp.route('/login/google')
 def google_login():
@@ -37,18 +85,6 @@ def google_login():
         # Here you would handle user info (create user, login, etc.)
         return f"Logged in as: {user_info['email']}"
     return "Failed to fetch user info from Google."
-
-
-@auth_bp.route('/login/apple')
-def apple_login():
-    if not apple.authorized:
-        return redirect(url_for("apple.login"))
-    resp = apple.get("/auth/token")
-    if resp.ok:
-        user_info = resp.json()
-        # Here you would handle user info (create user, login, etc.)
-        return f"Logged in as: {user_info}"
-    return "Failed to fetch user info from Apple."
 
 # PVC verification (state assignment) placeholder
 @auth_bp.route('/verify/pvc', methods=['POST'])
@@ -80,3 +116,9 @@ def pvc_verification():
 def create_profile():
     # Implement secure user profile creation here
     return 'User profile creation not implemented yet.'
+
+# Logout route
+@auth_bp.route('/logout')
+def logout():
+    session.clear()
+    return redirect(url_for('auth.login'))
