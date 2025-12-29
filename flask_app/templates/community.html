@@ -1,259 +1,190 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>State Community</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-</head>
-<body id="main-body" class="bg-light">
-<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
-    <div class="container-fluid">
-        <a class="navbar-brand fw-bold" href="/">TOWNZSQ</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="/state-dashboard">Dashboard</a></li>
-                <li class="nav-item"><a class="nav-link" href="/news">News</a></li>
-                <li class="nav-item"><a class="nav-link active" href="/community">Community</a></li>
-                <li class="nav-item"><a class="nav-link" href="/profile">Profile</a></li>
-                                <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
-                                <li class="nav-item">
-                                    <button id="theme-toggle" class="btn btn-outline-secondary ms-2" type="button" onclick="toggleTheme()">🌙 Dark Mode</button>
-                                </li>
-            </ul>
+{% extends 'base.html' %}
+
+{% block title %}Community - {{ user.state|capitalize }}{% endblock %}
+
+{% block content %}
+<div class="tw-feed">
+    <style>
+    /* Clickable post hover/focus affordance */
+    article.clickable-post {
+        transition: transform .12s ease, box-shadow .12s ease;
+    }
+    article.clickable-post:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    article.clickable-post:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(0,123,255,0.12);
+    }
+    </style>
+    <!-- Title removed as requested -->
+
+    <!-- Composer (Twitter-style) -->
+    <div class="card mb-3">
+        <div class="card-body">
+            <form method="POST" class="d-flex flex-column" enctype="multipart/form-data">
+                <div class="d-flex mb-3">
+                    <img src="{{ user.photo if user and user.photo else url_for('static', filename='images/default-avatar.svg') }}" alt="avatar" class="rounded-circle me-3" style="width:48px;height:48px;object-fit:cover;">
+                    <textarea name="content" class="form-control" rows="2" placeholder="What's happening in your state?" required></textarea>
+                </div>
+                <div class="d-flex gap-2 align-items-center">
+                    {# Title input removed per user request #}
+                    <label class="btn btn-outline-secondary mb-0">
+                        Attach <input type="file" id="imageInput" name="image" accept="image/*" multiple hidden>
+                    </label>
+                    <label class="btn btn-outline-secondary mb-0">
+                        Voice <input type="file" id="audioInput" name="audio" accept="audio/*" multiple hidden>
+                    </label>
+                    <label class="btn btn-outline-secondary mb-0">
+                        Video <input type="file" id="videoInput" name="video" accept="video/*" multiple hidden>
+                    </label>
+                    <button type="submit" class="btn btn-primary ms-auto">Post</button>
+                </div>
+                <!-- Preview area -->
+                <div id="composerPreview" class="mt-2 d-flex flex-column gap-2">
+                    <div id="previewList" class="d-flex gap-2 flex-wrap align-items-center"></div>
+                    <div>
+                        <button type="button" id="clearPreviewBtn" class="btn btn-sm btn-outline-secondary" style="display:none;">Remove</button>
+                    </div>
+                </div>
+            </form>
         </div>
     </div>
-</nav>
-<div class="container py-5">
-    <h2 class="mb-4">Community for {{ user.state|capitalize }}</h2>
-    <form method="POST" class="mb-4" enctype="multipart/form-data">
-        <div class="mb-3">
-            <input type="text" name="title" class="form-control" placeholder="Title" required>
-        </div>
-        <div class="mb-3">
-            <textarea name="content" class="form-control" rows="3" placeholder="Share an update, ask a question, or discuss election prep..." required></textarea>
-        </div>
-        <div class="mb-3">
-            <label for="image" class="form-label">Image:</label>
-            <input type="file" name="image" accept="image/*" class="form-control">
-        </div>
-        <div class="mb-3">
-            <label for="audio" class="form-label">Voice Recording:</label>
-            <input type="file" name="audio" accept="audio/*" class="form-control">
-        </div>
-        <div class="mb-3">
-            <label for="video" class="form-label">Video:</label>
-            <input type="file" name="video" accept="video/*" class="form-control">
-        </div>
-        <button type="submit" class="btn btn-primary">Post</button>
-    </form>
-    <form method="GET" class="mb-4 d-flex" action="/community">
+
+    <!-- Search -->
+    <form method="GET" class="mb-3 d-flex" action="/community">
         <input type="text" name="search" class="form-control me-2" placeholder="Search posts..." value="{{ request.args.get('search', '') }}">
         <button type="submit" class="btn btn-outline-primary">Search</button>
     </form>
-    {% with messages = get_flashed_messages(with_categories=true) %}
-      {% if messages %}
+
+    {# Use flashed_messages passed from the view when available, otherwise fall back to get_flashed_messages #}
+    {% if flashed_messages is defined and flashed_messages %}
+        {% set messages = flashed_messages %}
+    {% else %}
+        {% set messages = get_flashed_messages(with_categories=true) %}
+    {% endif %}
+    {% if messages %}
         {% for category, message in messages %}
-          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
-            {{ message }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-          </div>
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
         {% endfor %}
-      {% endif %}
-    {% endwith %}
+    {% endif %}
+
     {% if posts %}
-    <div class="row">
+    <div class="tw-tweets">
         {% for post in posts %}
-        <div class="col-md-8 mb-4">
-            <div class="card h-100 shadow-sm post-card" style="cursor:pointer;" data-bs-toggle="modal" data-bs-target="#postModal{{ post.id }}">
-                <div class="card-body">
-                    <h5 class="card-title">{{ post.title }}</h5>
-                    <p class="card-text">{{ post.content[:120] }}{% if post.content|length > 120 %}...{% endif %}</p>
-                    {% if post.image_url %}
-                    <img src="{{ post.image_url }}" alt="Image" class="img-fluid mb-2" style="max-height:200px;">
-                    {% endif %}
-                    {% if post.audio_url %}
-                    <audio controls class="mb-2" style="width:100%;">
-                        <source src="{{ post.audio_url }}">
-                        Your browser does not support the audio element.
-                    </audio>
-                    {% endif %}
-                    {% if post.video_url %}
-                    <video controls class="mb-2" style="width:100%;max-height:300px;">
-                        <source src="{{ post.video_url }}">
-                        Your browser does not support the video tag.
-                    </video>
-                    {% endif %}
-        <!-- Modal for post details -->
-        {% for post in posts %}
-        <div class="modal fade" id="postModal{{ post.id }}" tabindex="-1" aria-labelledby="postModalLabel{{ post.id }}" aria-hidden="true">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="postModalLabel{{ post.id }}">{{ post.title }}</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <p>{{ post.content }}</p>
+    <article class="tw-tweet card mb-3 clickable-post" data-post-url="{{ url_for('view_post', post_id=post.id) }}" role="button" tabindex="0">
+            <div class="card-body">
+                <div class="d-flex">
+                    <img src="{{ post.user.photo if post.user and post.user.photo else url_for('static', filename='images/default-avatar.svg') }}" alt="avatar" class="rounded-circle me-3" style="width:48px;height:48px;object-fit:cover;">
+                    <div class="flex-grow-1">
+                        {# post.title removed per user request #}
+                        <p class="mb-2 text-muted small">Posted by {{ display_name(post.user) if post.user else ('User ' ~ post.user_id) }} • {{ post.created_at.strftime('%Y-%m-%d %H:%M') if post.created_at else '' }}</p>
+                        <p class="mb-2">{{ post.content[:300] }}{% if post.content|length > 300 %}...{% endif %}</p>
                         {% if post.image_url %}
-                        <img src="{{ post.image_url }}" alt="Image" class="img-fluid mb-2" style="max-height:300px;">
+                        <img src="{{ post.image_url }}" class="img-fluid mb-2" style="max-height:300px;"/>
                         {% endif %}
                         {% if post.audio_url %}
-                        <audio controls class="mb-2" style="width:100%;">
-                            <source src="{{ post.audio_url }}">
-                            Your browser does not support the audio element.
-                        </audio>
+                        <audio controls class="mb-2" style="width:100%;"><source src="{{ post.audio_url }}"></audio>
                         {% endif %}
                         {% if post.video_url %}
-                        <video controls class="mb-2" style="width:100%;max-height:400px;">
-                            <source src="{{ post.video_url }}">
-                            Your browser does not support the video tag.
-                        </video>
-                        {% endif %}
-                        <hr>
-                        <div><strong>Posted by:</strong> {{ post.user.username if post.user and post.user.username else 'User ' ~ post.user_id }}</div>
-                        <div><strong>Date:</strong> {{ post.created_at.strftime('%Y-%m-%d %H:%M') if post.created_at else '' }}</div>
-                        <hr>
-                        <h6>Comments</h6>
-                        {% if post.comments %}
-                        <ul class="list-unstyled">
-                            {% for comment in post.comments %}
-                            <li class="mb-2 border-bottom pb-2">
-                                <strong>{{ comment.user.username if comment.user and comment.user.username else 'User ' ~ comment.user_id }}:</strong> {{ comment.content }}
-                                <span class="text-muted small">{{ comment.created_at.strftime('%Y-%m-%d %H:%M') if comment.created_at else '' }}</span>
-                            </li>
-                            {% endfor %}
-                        </ul>
-                        {% else %}
-                        <div class="text-muted">No comments yet.</div>
+                        <video controls class="mb-2" style="width:100%;max-height:400px;"><source src="{{ post.video_url }}"></video>
                         {% endif %}
                     </div>
                 </div>
             </div>
-        </div>
-        {% endfor %}
-                </div>
-                <div class="card-footer d-flex justify-content-between align-items-center">
-                    <span class="text-muted small">
-                        Posted by {{ post.user.username if post.user and post.user.username else 'User ' ~ post.user_id }} on {{ post.created_at.strftime('%Y-%m-%d %H:%M') if post.created_at else '' }}
-                    </span>
-                    <form method="POST" action="/community/like" style="display:inline;">
+            <div class="card-footer d-flex gap-2 align-items-center">
+                <form method="POST" action="/community/like" style="display:inline;">
+                    <input type="hidden" name="post_id" value="{{ post.id }}">
+                    <button type="submit" class="btn btn-outline-primary btn-sm">Like</button>
+                </form>
+                <span class="ms-1">{{ post.likes_count if post.likes_count is defined else 0 }}</span>
+                <button class="btn btn-outline-secondary btn-sm ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#comments-{{ post.id }}">Comment</button>
+            </div>
+            <div class="collapse" id="comments-{{ post.id }}">
+                <div class="card card-body">
+                    <form id="comment-form-{{ post.id }}" onsubmit="event.preventDefault(); submitComment('{{ post.id }}');">
                         <input type="hidden" name="post_id" value="{{ post.id }}">
-                        <button type="submit" class="btn btn-outline-primary btn-sm">Like</button>
-                        <span class="ms-1">{{ post.likes_count if post.likes_count is defined else 0 }}</span>
+                        <div class="mb-2">
+                            <textarea name="content" class="form-control" rows="2" placeholder="Add a comment..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm">Submit</button>
                     </form>
-                    <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#comments-{{ post.id }}">Comment</button>
-                </div>
-                <div class="collapse" id="comments-{{ post.id }}">
-                    <div class="card card-body">
-                        <form id="comment-form-{{ post.id }}" onsubmit="event.preventDefault(); submitComment('{{ post.id }}');">
-                            <input type="hidden" name="post_id" value="{{ post.id }}">
-                            <div class="mb-2">
-                                <textarea name="content" class="form-control" rows="2" placeholder="Add a comment..." required></textarea>
+                    {% if post.comments %}
+                    <ul class="list-unstyled mt-3">
+                        {% for comment in post.comments %}
+                        <li class="mb-2 border-bottom pb-2 d-flex align-items-start gap-2">
+                            <img src="{{ comment.user.photo if comment.user and comment.user.photo else url_for('static', filename='images/default-avatar.svg') }}" alt="avatar" class="rounded-circle" style="width:28px;height:28px;object-fit:cover;">
+                            <div>
+                                <strong>{{ display_name(comment.user) if comment.user else ('User ' ~ comment.user_id) }}:</strong> {{ comment.content }}
+                                <div class="text-muted small">{{ comment.created_at.strftime('%Y-%m-%d %H:%M') if comment.created_at else '' }}</div>
                             </div>
-                            <button type="submit" class="btn btn-primary btn-sm">Submit</button>
-                        </form>
-                        {% if post.comments %}
-                        <ul class="list-unstyled mt-3">
-                            {% for comment in post.comments %}
-                            <li class="mb-2 border-bottom pb-2">
-                                <strong>{{ comment.user.username if comment.user and comment.user.username else 'User ' ~ comment.user_id }}:</strong> {{ comment.content }}
-                                <span class="text-muted small">{{ comment.created_at.strftime('%Y-%m-%d %H:%M') if comment.created_at else '' }}</span>
-                            </li>
-                            {% endfor %}
-                        </ul>
-                        {% endif %}
-                    </div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
                 </div>
             </div>
-        </div>
+        </article>
         {% endfor %}
     </div>
     {% else %}
     <div class="alert alert-info">No posts yet. Be the first to share an update!</div>
     {% endif %}
+
 </div>
+<!-- Confirm delete modal (shared across community list) -->
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="confirmDeleteModalLabel">Confirm delete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmDeleteText">Are you sure you want to delete this item?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
 <script>
-// Dark/Light mode toggle
-// Persist dark/light mode using localStorage
-document.addEventListener('DOMContentLoaded', function() {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') {
-        setDarkMode();
-    } else {
-        setLightMode();
-    }
-});
-
-function setDarkMode() {
-    const body = document.getElementById('main-body');
-    const btn = document.getElementById('theme-toggle');
-    body.classList.remove('bg-light');
-    body.classList.add('bg-dark', 'text-light');
-    if (btn) btn.textContent = '☀️ Light Mode';
-    document.querySelectorAll('.navbar').forEach(nav => {
-        nav.classList.remove('navbar-light', 'bg-white');
-        nav.classList.add('navbar-dark', 'bg-dark');
-    });
-    document.querySelectorAll('.card').forEach(card => {
-        card.classList.add('bg-dark', 'text-light');
-    });
-}
-
-function setLightMode() {
-    const body = document.getElementById('main-body');
-    const btn = document.getElementById('theme-toggle');
-    body.classList.remove('bg-dark', 'text-light');
-    body.classList.add('bg-light');
-    if (btn) btn.textContent = '🌙 Dark Mode';
-    document.querySelectorAll('.navbar').forEach(nav => {
-        nav.classList.remove('navbar-dark', 'bg-dark');
-        nav.classList.add('navbar-light', 'bg-white');
-    });
-    document.querySelectorAll('.card').forEach(card => {
-        card.classList.remove('bg-dark', 'text-light');
-    });
-}
-
-function toggleTheme() {
-    const body = document.getElementById('main-body');
-    if (body.classList.contains('bg-light')) {
-        setDarkMode();
-        localStorage.setItem('theme', 'dark');
-    } else {
-        setLightMode();
-        localStorage.setItem('theme', 'light');
-    }
-}
 function submitComment(postId) {
     const form = document.getElementById('comment-form-' + postId);
     const content = form.querySelector('textarea[name="content"]').value;
     if (!content.trim()) return;
+    const defaultAvatar = "{{ url_for('static', filename='images/default-avatar.svg') }}";
     fetch('/community/comment', {
         method: 'POST',
         body: new FormData(form),
         headers: { 'X-Requested-With': 'XMLHttpRequest' }
     })
     .then(response => response.json())
-    .then(data => {
+            .then(data => {
         if (data.success) {
-            // Add comment to the list instantly
+            const username = (data.comment.display_name && data.comment.display_name.trim()) ? data.comment.display_name : ((data.comment.username && data.comment.username.trim()) ? data.comment.username : ('User ' + data.comment.user_id));
+            const photo = (data.comment.photo && data.comment.photo.trim()) ? data.comment.photo : defaultAvatar;
             const commentsList = form.parentElement.querySelector('ul.list-unstyled');
             if (commentsList) {
                 const li = document.createElement('li');
-                li.className = 'mb-2 border-bottom pb-2';
-                li.innerHTML = `<strong>User ${data.comment.user_id}:</strong> ${data.comment.content} <span class="text-muted small">${data.comment.created_at}</span>`;
+                li.className = 'mb-2 border-bottom pb-2 d-flex align-items-start gap-2';
+                li.innerHTML = `<img src="${photo}" alt="avatar" class="rounded-circle" style="width:28px;height:28px;object-fit:cover;"><div><strong>${username}:</strong> ${data.comment.content} <div class="text-muted small">${data.comment.created_at}</div></div>`;
                 commentsList.appendChild(li);
             } else {
-                // If no list exists, create one
                 const ul = document.createElement('ul');
                 ul.className = 'list-unstyled mt-3';
                 const li = document.createElement('li');
-                li.className = 'mb-2 border-bottom pb-2';
-                li.innerHTML = `<strong>User ${data.comment.user_id}:</strong> ${data.comment.content} <span class="text-muted small">${data.comment.created_at}</span>`;
+                li.className = 'mb-2 border-bottom pb-2 d-flex align-items-start gap-2';
+                li.innerHTML = `<img src="${photo}" alt="avatar" class="rounded-circle" style="width:28px;height:28px;object-fit:cover;"><div><strong>${username}:</strong> ${data.comment.content} <div class="text-muted small">${data.comment.created_at}</div></div>`;
                 ul.appendChild(li);
                 form.parentElement.appendChild(ul);
             }
@@ -265,8 +196,237 @@ function submitComment(postId) {
     .catch(() => alert('Failed to post comment.'));
 }
 </script>
+<script>
+// Make the whole post card clickable to open the post detail, but ignore clicks on interactive controls
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('article.clickable-post').forEach(article => {
+        // visual affordance
+        article.style.cursor = 'pointer';
+        // keyboard accessibility: Enter opens
+        article.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+                const url = article.getAttribute('data-post-url');
+                if (url) window.location.href = url;
+            }
+        });
+        article.addEventListener('click', (ev) => {
+            // ignore if click was on an interactive element
+            const ignoreSelectors = ['a', 'button', 'input', 'textarea', 'label', 'select', 'option', 'video', 'audio', 'form'];
+            if (ev.target.closest(ignoreSelectors.join(','))) return;
+            // also ignore clicks on elements that have data-bs-toggle (collapse, modal, etc.)
+            if (ev.target.closest('[data-bs-toggle]')) return;
+            const url = article.getAttribute('data-post-url');
+            if (url) window.location.href = url;
+        });
+    });
+});
+</script>
+<script>
+// Composer preview handlers
+const imageInput = document.getElementById('imageInput');
+const audioInput = document.getElementById('audioInput');
+const videoInput = document.getElementById('videoInput');
+const previewList = document.getElementById('previewList');
+// track selected files per type so we can remove individual files before submit
+let imageFiles = [];
+let videoFiles = [];
+let audioFiles = [];
+const clearPreviewBtn = document.getElementById('clearPreviewBtn');
 
-<!-- Bootstrap JS Bundle (for collapse functionality) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+function clearPreviews() {
+    // remove dynamically created preview nodes
+    if (previewList) {
+        while (previewList.firstChild) {
+            const child = previewList.firstChild;
+            // revoke object URL if present
+            const media = child.querySelector('img,video,audio');
+            if (media && media.src && media.src.startsWith('blob:')) {
+                try { URL.revokeObjectURL(media.src); } catch (e) {}
+            }
+            previewList.removeChild(child);
+        }
+    }
+    imageFiles = [];
+    videoFiles = [];
+    audioFiles = [];
+    if (imageInput) imageInput.value = '';
+    if (audioInput) audioInput.value = '';
+    if (videoInput) videoInput.value = '';
+    if (clearPreviewBtn) clearPreviewBtn.style.display = 'none';
+}
+
+function handleFileTooLarge(file) {
+    const maxBytes = 15 * 1024 * 1024; // 15 MB
+    if (file.size > maxBytes) {
+        alert('File too large. Please choose a file smaller than 15 MB.');
+        return true;
+    }
+    return false;
+}
+
+function updateInputFiles(kind) {
+    // reflect the selected files array back onto the real input.files using DataTransfer
+    let dt = new DataTransfer();
+    let files = [];
+    if (kind === 'image') files = imageFiles;
+    else if (kind === 'video') files = videoFiles;
+    else if (kind === 'audio') files = audioFiles;
+    files.forEach(f => dt.items.add(f));
+    if (kind === 'image' && imageInput) imageInput.files = dt.files;
+    if (kind === 'video' && videoInput) videoInput.files = dt.files;
+    if (kind === 'audio' && audioInput) audioInput.files = dt.files;
+}
+
+function createPreviewItem(kind, file) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'preview-item';
+    wrapper.style.maxWidth = '200px';
+    wrapper.style.maxHeight = '160px';
+    wrapper.style.overflow = 'hidden';
+    wrapper.style.borderRadius = '6px';
+    wrapper.style.border = '1px solid #ddd';
+    wrapper.style.padding = '4px';
+    wrapper.style.background = '#fff';
+    const url = URL.createObjectURL(file);
+    if (kind === 'image') {
+        const img = document.createElement('img');
+        img.src = url;
+        img.style.display = 'block';
+        img.style.maxWidth = '180px';
+        img.style.maxHeight = '150px';
+        img.style.objectFit = 'cover';
+        wrapper.appendChild(img);
+    } else if (kind === 'video') {
+        const vid = document.createElement('video');
+        vid.src = url;
+        vid.controls = true;
+        vid.style.maxWidth = '180px';
+        vid.style.maxHeight = '120px';
+        vid.style.display = 'block';
+        wrapper.appendChild(vid);
+    } else if (kind === 'audio') {
+        const aud = document.createElement('audio');
+        aud.src = url;
+        aud.controls = true;
+        aud.style.display = 'block';
+        wrapper.appendChild(aud);
+    }
+    // small label
+    const label = document.createElement('div');
+    label.className = 'small text-muted mt-1';
+    label.style.fontSize = '11px';
+    label.textContent = file.name;
+    wrapper.appendChild(label);
+
+    // per-item remove button
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'btn btn-sm btn-outline-danger mt-1';
+    removeBtn.textContent = 'Remove';
+    removeBtn.addEventListener('click', () => {
+        // revoke URL and remove node
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        wrapper.remove();
+        // remove file from the corresponding array
+        let arr;
+        if (kind === 'image') arr = imageFiles;
+        else if (kind === 'video') arr = videoFiles;
+        else arr = audioFiles;
+        const idx = arr.indexOf(file);
+        if (idx !== -1) arr.splice(idx, 1);
+        // reflect to input.files
+        updateInputFiles(kind);
+        // hide clear button if empty
+        if (clearPreviewBtn) {
+            if (imageFiles.length + videoFiles.length + audioFiles.length === 0) clearPreviewBtn.style.display = 'none';
+        }
+    });
+    wrapper.appendChild(removeBtn);
+    return wrapper;
+}
+
+if (imageInput) {
+    imageInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        // limit preview count to 8 total (existing + new)
+        const maxFiles = 8;
+        for (const f of files) {
+            if (imageFiles.length >= maxFiles) break;
+            if (handleFileTooLarge(f)) continue;
+            imageFiles.push(f);
+            const item = createPreviewItem('image', f);
+            previewList.appendChild(item);
+        }
+        // reflect to actual input.files
+        updateInputFiles('image');
+        if (clearPreviewBtn) clearPreviewBtn.style.display = 'inline-block';
+    });
+}
+if (videoInput) {
+    videoInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        const maxFiles = 4;
+        for (const f of files) {
+            if (videoFiles.length >= maxFiles) break;
+            if (handleFileTooLarge(f)) continue;
+            videoFiles.push(f);
+            const item = createPreviewItem('video', f);
+            previewList.appendChild(item);
+        }
+        updateInputFiles('video');
+        if (clearPreviewBtn) clearPreviewBtn.style.display = 'inline-block';
+    });
+}
+if (audioInput) {
+    audioInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        const maxFiles = 6;
+        for (const f of files) {
+            if (audioFiles.length >= maxFiles) break;
+            if (handleFileTooLarge(f)) continue;
+            audioFiles.push(f);
+            const item = createPreviewItem('audio', f);
+            previewList.appendChild(item);
+        }
+        updateInputFiles('audio');
+        if (clearPreviewBtn) clearPreviewBtn.style.display = 'inline-block';
+    });
+}
+if (clearPreviewBtn) {
+    clearPreviewBtn.addEventListener('click', (e) => { clearPreviews(); });
+}
+// Confirm-delete modal wiring (shared)
+document.addEventListener('DOMContentLoaded', function() {
+    const modalEl = document.getElementById('confirmDeleteModal');
+    let bsModal = null;
+    if (modalEl && typeof bootstrap !== 'undefined') {
+        bsModal = new bootstrap.Modal(modalEl);
+    }
+    let pendingForm = null;
+    document.querySelectorAll('form.confirm-delete-form').forEach((form) => {
+        form.addEventListener('submit', function(ev) {
+            ev.preventDefault();
+            pendingForm = form;
+            const itemType = form.getAttribute('data-item-type') || 'item';
+            const itemId = form.getAttribute('data-item-id') || '';
+            const text = `Are you sure you want to delete this ${itemType}${itemId ? ' #' + itemId : ''}?`;
+            const txtEl = document.getElementById('confirmDeleteText');
+            if (txtEl) txtEl.textContent = text;
+            if (bsModal) bsModal.show();
+        });
+    });
+    const confirmBtn = document.getElementById('confirmDeleteBtn');
+    if (confirmBtn) {
+        confirmBtn.addEventListener('click', function() {
+            if (!pendingForm) return;
+            pendingForm.submit();
+            if (bsModal) bsModal.hide();
+            pendingForm = null;
+        });
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,86 @@
+/* Minimal Twitter-like CSS for the TOWNZSQ app */
+:root{
+  --bg: #ffffff;
+  --muted: #657786;
+  --accent: #1d9bf0;
+  --card: #f7f9fa;
+  --border: #e6ecf0;
+}
+body{
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: #f5f8fa;
+  color: #0f1720;
+  margin:0;
+}
+.tw-layout{
+  display: grid;
+  grid-template-columns: 260px 1fr 320px;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 24px auto;
+  align-items: start;
+}
+.tw-left{
+  position: sticky;
+  top: 20px;
+  height: calc(100vh - 40px);
+}
+.tw-right{
+  position: sticky;
+  top: 20px;
+  height: calc(100vh - 40px);
+}
+.tw-logo{
+  font-weight: 800;
+  font-size: 20px;
+  margin-bottom: 18px;
+}
+.tw-home{ color: var(--accent); text-decoration:none }
+.tw-nav{ display:flex; flex-direction:column; gap:8px }
+.tw-nav-item{ color:#0f1720; text-decoration:none; padding:12px 10px; border-radius:12px; font-weight:600; display:flex; align-items:center }
+.tw-nav-item i{ width:20px; text-align:center }
+.tw-nav-item:hover{ background:#e8f5ff; color:var(--accent) }
+.tw-active{ background: linear-gradient(90deg, rgba(29,155,240,0.12), rgba(29,155,240,0.06)); color:var(--accent); }
+.tw-nav-spacer{ height:8px }
+.tw-compose-btn{ width:100%; border-radius:999px; padding:10px 12px; font-weight:700 }
+.tw-main{ min-height: 60vh }
+.tw-search{ margin-bottom: 12px }
+.tw-trends.card{ margin-top: 12px }
+.tw-feed{ padding:6px 0 }
+.tw-feed-header{ background:transparent; padding:12px 0; border-bottom:1px solid var(--border); margin-bottom:12px }
+.tw-tweets{ display:flex; flex-direction:column; }
+.tw-tweet{ border-radius:12px; border:1px solid var(--border); background:white }
+.tw-avatar{ width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,#1d9bf0,#0f70c2); }
+.tw-link{ color:var(--accent); font-weight:600; text-decoration:none }
+.tw-link:hover{ text-decoration:underline }
+
+/* Responsive */
+@media (max-width: 900px){
+  .tw-layout{ grid-template-columns: 1fr; padding: 0 12px }
+  .tw-left, .tw-right{ display:none }
+}
+
+/* Auth (login/signup) styles */
+.auth-card{ max-width:520px; margin:40px auto; border-radius:14px; overflow:hidden }
+.auth-hero{ background: linear-gradient(90deg,#1d9bf0,#0f70c2); color:white; padding:28px }
+.auth-body{ padding:28px }
+.social-btn{ display:flex; align-items:center; gap:10px }
+.social-btn .fab{ font-size:18px }
+.password-toggle{ cursor:pointer }
+
+/* When a page asks for auth layout (full-width), hide sidebars and center main */
+.auth-page .tw-left,
+.auth-page .tw-right {
+  display: none !important;
+}
+.auth-page .tw-main {
+  grid-column: 1 / -1;
+  max-width: 700px;
+  margin: 24px auto;
+  padding: 0 12px;
+}
+
+/* small escape navigation shown on auth pages */
+.auth-escape{ margin-bottom:12px; display:flex; gap:8px; align-items:center }
+.auth-escape .btn-link{ color:var(--muted); font-weight:600 }
+.auth-escape .btn-link:hover{ color:var(--accent); text-decoration:none }

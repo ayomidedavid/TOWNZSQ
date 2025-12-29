@@ -28,6 +28,8 @@ class User(db.Model):
     provider_id = db.Column(db.String(128))
     full_name = db.Column(db.String(128))
     username = db.Column(db.String(64), unique=True, nullable=False)
+    photo = db.Column(db.String(256), nullable=True)
+    dark_mode = db.Column(db.Boolean, nullable=False, server_default='0', default=False)
     created_at = db.Column(db.DateTime, server_default=db.func.current_timestamp())
 
     def __repr__(self):
@@ -48,16 +50,11 @@ class Politician(db.Model):
     def __repr__(self):
         return f'<Politician {self.name} - {self.office}>'
 
-
-    def __repr__(self):
-        return f'<News {self.title} - {self.state}>'
-
 class CommunityPost(db.Model):
     __tablename__ = 'community_posts'
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
     state = db.Column(db.String(64), nullable=False)
-    title = db.Column(db.String(256), nullable=False)
     content = db.Column(db.Text, nullable=False)
     image_url = db.Column(db.String(512), nullable=True)
     video_url = db.Column(db.String(512), nullable=True)
@@ -65,10 +62,10 @@ class CommunityPost(db.Model):
     created_at = db.Column(db.DateTime, server_default=db.func.current_timestamp())
     # Relationship to user
     user = db.relationship('User', backref='community_posts')
-    __table_args__ = (db.UniqueConstraint('user_id', 'title', 'content', name='unique_user_post'),)
+    # No title column: uniqueness by user and content can be enforced if desired
 
     def __repr__(self):
-        return f'<CommunityPost {self.title} by {self.user_id}>'
+        return f'<CommunityPost {self.id} by {self.user_id}>'
 
 class CommunityLike(db.Model):
     __tablename__ = 'community_likes'
@@ -85,3 +82,22 @@ class CommunityComment(db.Model):
     content = db.Column(db.Text, nullable=False)
     created_at = db.Column(db.DateTime, server_default=db.func.current_timestamp())
     user = db.relationship('User', backref='community_comments')
+
+
+class Upload(db.Model):
+    """Stores metadata about uploaded files (avatars, post media etc.).
+    This replaces previous JSON metadata files and allows queries from the DB.
+    """
+    __tablename__ = 'uploads'
+    id = db.Column(db.Integer, primary_key=True)
+    stored_name = db.Column(db.String(256), nullable=False)
+    original_name = db.Column(db.String(256), nullable=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True)
+    upload_type = db.Column(db.String(64), nullable=True)  # e.g. 'avatar','community_image'
+    url = db.Column(db.String(1024), nullable=False)
+    created_at = db.Column(db.DateTime, server_default=db.func.current_timestamp())
+
+    user = db.relationship('User', backref='uploads')
+
+    def __repr__(self):
+        return f'<Upload {self.stored_name} ({self.upload_type})>'

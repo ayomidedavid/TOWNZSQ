@@ -1,0 +1,335 @@
+[
+  {
+    "state": "Abia State",
+    "governor": "",
+    "party": "Alex Otti",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Adamawa State",
+    "governor": "",
+    "party": "Ahmadu Umaru Fintiri",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Akwa Ibom State",
+    "governor": "",
+    "party": "Umo Eno",
+    "took_office": "",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Flag_of_Akwa_Ibom_State.svg/120px-Flag_of_Akwa_Ibom_State.svg.png",
+    "image_local": "output\\images\\Akwa Ibom State_.jpg",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Anambra State",
+    "governor": "",
+    "party": "Charles Soludo",
+    "took_office": "",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Flag_of_Anambra_State.png/120px-Flag_of_Anambra_State.png",
+    "image_local": "output\\images\\Anambra State_.jpg",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Bauchi State",
+    "governor": "",
+    "party": "Bala Muhammed",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Bayelsa State",
+    "governor": "",
+    "party": "Douye Diri",
+    "took_office": "",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Flag_of_Bayelsa_State.svg/120px-Flag_of_Bayelsa_State.svg.png",
+    "image_local": "output\\images\\Bayelsa State_.jpg",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Benue State",
+    "governor": "",
+    "party": "Hyacinth Alia",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Borno State",
+    "governor": "",
+    "party": "Babagana Zulum",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Cross River State",
+    "governor": "",
+    "party": "Bassey Otu",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Delta State",
+    "governor": "",
+    "party": "Sheriff Oborevwori",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Ebonyi State",
+    "governor": "",
+    "party": "Francis Nwifuru",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Edo State",
+    "governor": "",
+    "party": "Monday Okpebholo",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Ekiti State",
+    "governor": "",
+    "party": "Biodun Oyebanji",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Enugu State",
+    "governor": "",
+    "party": "Peter Mbah",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Gombe State",
+    "governor": "",
+    "party": "Muhammad Inuwa Yahaya",
+    "took_office": "",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Flag_of_Gombe_State.svg/120px-Flag_of_Gombe_State.svg.png",
+    "image_local": "output\\images\\Gombe State_.jpg",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Imo State",
+    "governor": "",
+    "party": "Hope Uzodinma",
+    "took_office": "",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Imo_State_Government.jpg/120px-Imo_State_Government.jpg",
+    "image_local": "output\\images\\Imo State_.jpg",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Jigawa State",
+    "governor": "",
+    "party": "Umar Namadi",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Kaduna State",
+    "governor": "",
+    "party": "Uba Sani",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Kano State",
+    "governor": "",
+    "party": "Abba Kabir Yusuf",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Katsina State",
+    "governor": "",
+    "party": "Dikko Umaru Radda",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Kebbi State",
+    "governor": "",
+    "party": "Nasir Idris",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Kogi State",
+    "governor": "",
+    "party": "Ahmed Usman Ododo",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Kwara State",
+    "governor": "",
+    "party": "AbdulRahman AbdulRazaq",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Lagos State",
+    "governor": "",
+    "party": "Babajide Sanwo-Olu",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Nasarawa State",
+    "governor": "",
+    "party": "Abdullahi Sule",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Niger State",
+    "governor": "",
+    "party": "Mohammed Umar Bago",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Ogun State",
+    "governor": "",
+    "party": "Dapo Abiodun",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Ondo State",
+    "governor": "",
+    "party": "Lucky Aiyedatiwa",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Osun State",
+    "governor": "",
+    "party": "Ademola Adeleke",
+    "took_office": "",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flag_of_Osun_State%2C_Nigeria.svg/120px-Flag_of_Osun_State%2C_Nigeria.svg.png",
+    "image_local": "output\\images\\Osun State_.jpg",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Oyo State",
+    "governor": "",
+    "party": "Seyi Makinde",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Plateau State",
+    "governor": "",
+    "party": "Caleb Mutfwang",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Rivers State",
+    "governor": "",
+    "party": "Siminalayi Fubara",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Sokoto State",
+    "governor": "",
+    "party": "Ahmad Aliyu",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Taraba State",
+    "governor": "",
+    "party": "Agbu Kefas",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Yobe State",
+    "governor": "",
+    "party": "Mai Mala Buni",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Zamfara State",
+    "governor": "",
+    "party": "Dauda Lawal",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  },
+  {
+    "state": "Federal Capital Territory",
+    "governor": "",
+    "party": "Nyesom Wike",
+    "took_office": "",
+    "image_url": null,
+    "image_local": "",
+    "source": "https://en.wikipedia.org/wiki/List_of_current_state_governors_in_Nigeria"
+  }
+]

@@ -3,9 +3,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flask App</title>
+    <title>{% block title %}TOWNZSQ{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-papVY6QZ0Zs9q3V1YjF0Q6dZcHh7Q3e1G1b1Gkz2Q5z1F2G5Q6K1b7E9V7Y1B3gK4Z3Z6m2K9f1G1b1G1b1G1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/twitter.css') }}">
+    {% block head %}{% endblock %}
+    <style>
+    /* small inline reset to keep things tidy */
+    /* Dark mode full theming when body has .dark-mode */
+    :root {
+        --dm-bg: #07121a;     /* page background */
+        --dm-surface: #0b1520; /* cards, panels */
+        --dm-muted: #9fb3c8;   /* secondary text */
+        --dm-text: #e6eef6;    /* primary text */
+        --dm-border: rgba(255,255,255,0.06);
+        --dm-accent: #1d9bf0;  /* primary brand color */
+        --dm-inset: rgba(255,255,255,0.02);
+    }
+    .dark-mode {
+        background: var(--dm-bg);
+        color: var(--dm-text);
+    }
+    .dark-mode .tw-layout { background: transparent; }
+    .dark-mode .card,
+    .dark-mode .tw-left,
+    .dark-mode .tw-right,
+    .dark-mode .tw-main {
+        background: linear-gradient(180deg, var(--dm-surface), rgba(11,21,32,0.95));
+        color: var(--dm-text);
+        border: 1px solid var(--dm-border);
+        box-shadow: 0 1px 0 var(--dm-inset) inset;
+    }
+    /* Nav / links */
+    .dark-mode .tw-nav-item { color: var(--dm-text); }
+    .dark-mode .tw-nav-item.tw-active { color: var(--dm-accent); }
+    .dark-mode a { color: var(--dm-accent); }
+    .dark-mode a:hover { color: #7ad1ff; }
+    /* Buttons */
+    .dark-mode .btn-primary {
+        background-color: var(--dm-accent);
+        border-color: var(--dm-accent);
+        color: #042233;
+        box-shadow: 0 1px 0 rgba(0,0,0,0.2) inset;
+    }
+    .dark-mode .btn-outline-secondary { color: var(--dm-text); border-color: rgba(255,255,255,0.06); }
+    .dark-mode .btn-link { color: var(--dm-accent); }
+    /* Inputs, textarea */
+    .dark-mode .form-control,
+    .dark-mode .form-control:focus,
+    .dark-mode .input-group .form-control {
+        background: rgba(255,255,255,0.02);
+        border: 1px solid rgba(255,255,255,0.04);
+        color: var(--dm-text);
+    }
+    .dark-mode ::placeholder { color: rgba(230,238,246,0.5); }
+    /* Cards and content */
+    .dark-mode .card-body, .dark-mode .card-footer { background: transparent; }
+    .dark-mode .text-muted { color: var(--dm-muted) !important; }
+    .dark-mode .small { color: var(--dm-muted) !important; }
+    /* Modal */
+    .dark-mode .modal-content { background: var(--dm-surface); color: var(--dm-text); border-color: var(--dm-border); }
+    /* Search box */
+    .dark-mode .input-group-text { background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.04); color: var(--dm-text); }
+    /* Tweet card hover in dark mode */
+    .dark-mode article.clickable-post:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.6); }
+    /* make borders softer */
+    .dark-mode hr { border-color: rgba(255,255,255,0.03); }
+    /* avatars border */
+    .dark-mode .tw-avatar img, .dark-mode img.rounded-circle { border: 1px solid rgba(255,255,255,0.03); }
+    /* Ensure code blocks / pre are readable */
+    .dark-mode pre, .dark-mode code { background: rgba(255,255,255,0.02); color: var(--dm-text); }
+    </style>
 </head>
-<body>
-    <h1>Welcome to your Flask App!</h1>
+<body class="{% if user and user.dark_mode %}dark-mode{% endif %} {% block body_class %}{% endblock %}">
+    <div id="app-root" class="tw-layout">
+        <aside class="tw-left">
+            <div class="tw-logo">
+                <a href="{{ url_for('auth.landing') }}" class="tw-home">TOWNZSQ</a>
+            </div>
+            <div class="tw-user">
+                {# We no longer show the logged-in profile panel in the sidebar; logout lives in Profile page #}
+                {% if not current_user %}
+                <div class="mb-2">
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-sm btn-primary w-100 mb-1">Login</a>
+                    <a href="{{ url_for('auth.signup') }}" class="btn btn-sm btn-outline-secondary w-100">Sign up</a>
+                </div>
+                {% endif %}
+            </div>
+            <nav class="tw-nav" aria-label="Main navigation">
+                <a href="/state-dashboard" class="tw-nav-item {% if request.path == '/' or request.path.startswith('/state-dashboard') %}tw-active{% endif %}" aria-current="{% if request.path == '/' or request.path.startswith('/state-dashboard') %}page{% endif %}"><i class="fa-solid fa-chart-line me-2"></i>Dashboard</a>
+                <a href="/community" class="tw-nav-item {% if request.path.startswith('/community') %}tw-active{% endif %}"><i class="fa-solid fa-users me-2"></i>Community</a>
+                <a href="/news" class="tw-nav-item d-none d-lg-flex {% if request.path.startswith('/news') %}tw-active{% endif %}"><i class="fa-solid fa-newspaper me-2"></i>News</a>
+                <a href="/profile" class="tw-nav-item mt-2 {% if request.path.startswith('/profile') %}tw-active{% endif %}"><i class="fa-solid fa-user-circle me-2"></i>Profile</a>
+                <div class="tw-nav-spacer" style="flex:1 1 auto"></div>
+                <a href="/community" class="btn btn-primary tw-compose-btn" role="button"><i class="fa-solid fa-plus me-2"></i>New Post</a>
+            </nav>
+        </aside>
+
+        <main class="tw-main">
+            {% block content %}{% endblock %}
+    </main>
+    <!-- Fixed user card at bottom-left (under New Post) -->
+        <div id="fixedUserCard" class="d-none d-md-flex align-items-center p-2" style="position:fixed;left:16px;bottom:16px;width:220px;z-index:1050;background:var(--bs-white);border:1px solid rgba(0,0,0,0.08);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.08);">
+            <div style="width:48px;height:48px;border-radius:50%;overflow:hidden;margin-right:10px;flex:0 0 48px;">
+                {% if current_user and current_user.photo %}
+                <img src="{{ current_user.photo }}" alt="avatar" style="width:100%;height:100%;object-fit:cover;" />
+                {% else %}
+                <img src="{{ url_for('static', filename='images/default-avatar.svg') }}" alt="avatar" style="width:100%;height:100%;object-fit:cover;" />
+                {% endif %}
+            </div>
+            <div style="flex:1;min-width:0;">
+                <div style="font-weight:700;font-size:0.95rem;line-height:1;">{{ current_user.username if current_user and current_user.username else 'abiajor' }}</div>
+                <div style="font-size:0.8rem;color:var(--bs-secondary-color, #6c757d);">{{ current_user.state if current_user and current_user.state else 'Abia' }} · {{ current_user.email if current_user and current_user.email else 'abia@gmail.com' }}</div>
+            </div>
+        </div>
+
+        <aside class="tw-right">
+            <div class="tw-search">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fa-solid fa-search"></i></span>
+                    <input class="form-control" placeholder="Search" />
+                </div>
+            </div>
+            <div class="tw-trends card">
+                <div class="card-body">
+                    <h6 class="mb-3"><i class="fa-solid fa-bolt me-2"></i>Trends for you</h6>
+                    <ul class="list-unstyled small">
+                        <li>#ExampleTrend</li>
+                        <li>#AnotherTrend</li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <style>
+    /* fixed user card dark-mode adjustments */
+    #fixedUserCard { background: var(--bs-white); }
+    .dark-mode #fixedUserCard { background: var(--dm-surface); border: 1px solid var(--dm-border); color: var(--dm-text); box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+    .dark-mode #fixedUserCard img { border-color: rgba(255,255,255,0.03); }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% block scripts %}{% endblock %}
+    {% block extra_scripts %}{% endblock %}
 </body>
 </html>

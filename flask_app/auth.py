@@ -44,7 +44,8 @@ def signup():
         )
         db.session.add(user)
         db.session.commit()
-        flash('Signup successful! Please log in.', 'success')
+        # Use a distinct 'auth' category so auth-related flashes can be filtered out from other pages
+        flash('Signup successful! Please log in.', 'auth')
         return redirect(url_for('auth.login'))
     return render_template('signup.html')
 
@@ -57,7 +58,8 @@ def login():
         user = User.query.filter((User.email == identifier) | (User.username == identifier)).first()
         if user and check_password_hash(user.password_hash, password):
             session['user_id'] = user.id
-            flash('Login successful!')
+            # Tag auth success messages with 'auth' so they don't leak into other pages like the community feed
+            flash('Login successful!', 'auth')
             return redirect(url_for('state_dashboard'))
         else:
             flash('Invalid email/username or password.')
@@ -122,3 +124,10 @@ def create_profile():
 def logout():
     session.clear()
     return redirect(url_for('auth.login'))
+
+
+# Optional landing page for marketing / auth gateway
+@auth_bp.route('/auth')
+def landing():
+    """Render the standalone auth/marketing landing page (auth.html)."""
+    return render_template('auth.html')
